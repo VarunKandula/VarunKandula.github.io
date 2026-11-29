@@ -211,11 +211,11 @@ h1 {
 .hand { transform-origin: 50px 50px; }
 
 /* flight log */
+.flight-map-frame { position: relative; }
 .flight-map {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 20px;
   font: 24px var(--mono);
 }
 .flight-map-land { fill: var(--hover); stroke: var(--faint); stroke-width: 2.8; }
@@ -225,6 +225,34 @@ h1 {
 .flight-map-pins { fill: var(--bg); stroke: var(--accent); stroke-width: 3.7; }
 .flight-map-airports { fill: var(--fg); }
 .flight-map-insets { fill: var(--muted); }
+.flight-city-controls { position: absolute; inset: 0; pointer-events: none; }
+.flight-city {
+  position: absolute;
+  left: var(--city-x);
+  top: var(--city-y);
+  translate: -50% -50%;
+  width: 52px;
+  height: 36px;
+  pointer-events: auto;
+}
+.flight-map-enabled .flight-map-airports text {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+}
+.flight-map-has-city .flight-map-routes path { stroke-opacity: 0.24; }
+.flight-map-has-city .flight-map-routes .is-city-highlighted { stroke-opacity: 1; stroke-width: 4.4; }
+.flight-map-pins .is-city-highlighted { fill: var(--accent); }
+.flight-map-airports .is-city-highlighted { fill: var(--accent); text-decoration-color: currentColor; }
+.flight-city-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.flight-city-note p { margin: 0; }
+.flight-city-name { font-weight: 500; }
+.flight-city-note p + p { margin-top: 3px; }
 .case { fill: var(--bg); stroke: var(--fg); }
 .ink { fill: var(--fg); }
 .ink-s { stroke: var(--fg); }
@@ -374,6 +402,7 @@ h1 {
   .block { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
   .watches { grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
   .flight-map { font-size: 34px; }
+  .flight-city { height: 24px; }
   .row-main { flex-direction: column; gap: 0; }
   .row-title { white-space: normal; }
 }

@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=9a77183c7d" />
+    <link rel="stylesheet" href="css/styles.css?v=ffcd7beff6" />
   </head>
   <body>
     <main class="page">
@@ -225,74 +225,84 @@
 
       <section class="block rise" id="flights" style="--d: 6" aria-labelledby="flights-title">
         <h2 class="label mono" id="flights-title">Flight log</h2>
-        <div>
+        <div data-flight-map>
           <p class="muted mono lede" title="Mileage estimated from airport-to-airport distances">24 flights · ~34,400 mi in 2026</p>
-          <svg class="flight-map" viewBox="-70 0 1045 625" role="img" aria-labelledby="flight-map-title flight-map-description">
-            <title id="flight-map-title">U.S. flight map</title>
-            <desc id="flight-map-description">12 routes across 14 U.S. airports in 2026. The three most recent routes are highlighted. Alaska and Hawaii are shown as insets.</desc>
-            <use class="flight-map-land" href="assets/us-flight-basemap.svg#land" />
-            <use class="flight-map-borders" href="assets/us-flight-basemap.svg#borders" />
-            <!-- Airport coordinates from OurAirports, projected with Albers USA. -->
-            <g class="flight-map-routes flight-map-history">
-              <path d="M91.6,373.1L34.6,265.1" />
-              <path d="M34.6,265.1L99.3,396.9" />
-              <path d="M83.2,364.8L34.6,265.1" />
-              <path d="M227.1,234.4L34.6,265.1" />
-              <path d="M633.4,224.2L483.5,232.1L333.7,241.8L184.2,252.9L34.6,265.1" />
-              <path d="M873.9,216.5L768.8,219.8L663.8,223.8L558.8,228.8L453.8,234.6L348.9,241.2L244.1,248.6L34.6,265.1" />
-              <path d="M85.5,359.3L37.9,263.6" />
-              <path d="M117.3,375.3L34.6,265.1" />
-              <path d="M83.2,364.8L40.7,272.9" />
-            </g>
-            <g class="flight-map-routes">
-              <path d="M34.6,265.1L242.4,248.8L346.4,241.5L450.4,234.9L554.6,229.2L658.7,224.2L762.9,220.2L867.1,216.9" />
-              <path d="M34.6,265.1L256.1,351.6L478.4,437.7" />
-              <path d="M83.2,364.8L667,355.7" />
-            </g>
-            <g class="flight-map-pins">
-              <circle cx="667.0" cy="355.7" r="6.5" />
-              <circle cx="85.5" cy="359.3" r="4.5" />
-              <circle cx="478.4" cy="437.7" r="6.5" />
-              <circle cx="867.1" cy="216.9" r="6.5" />
-              <circle cx="873.9" cy="216.5" r="4.5" />
-              <circle cx="83.2" cy="364.8" r="6.5" />
-              <circle cx="37.9" cy="263.6" r="4.5" />
-              <circle cx="633.4" cy="224.2" r="4.5" />
-              <circle cx="117.3" cy="375.3" r="4.5" />
-              <circle cx="99.3" cy="396.9" r="4.5" />
-              <circle cx="34.6" cy="265.1" r="6.5" />
-              <circle cx="40.7" cy="272.9" r="4.5" />
-              <circle cx="227.1" cy="234.4" r="4.5" />
-              <circle cx="91.6" cy="373.1" r="4.5" />
-            </g>
-            <g class="flight-map-airports">
-              <text x="16" y="273" text-anchor="end">SFO</text>
-              <text x="65" y="373" text-anchor="end">LAX</text>
-              <text x="895" y="224">NYC</text>
-              <text x="478.4" y="475" text-anchor="middle">DFW</text>
-              <text x="686" y="363">BNA</text>
-              <text x="227.1" y="212" text-anchor="middle">SLC</text>
-              <text x="633.4" y="262" text-anchor="middle">ORD</text>
-            </g>
-            <g class="flight-map-insets">
-              <text x="120" y="605">AK</text>
-              <text x="340" y="600">HI</text>
-            </g>
-          </svg>
-          <ol class="rows" aria-label="Recent completed flights">
-            <li class="row-static">
-              <span class="row-title mono">SFO → EWR</span>
-              <time class="row-meta mono" datetime="2026-11-22">Nov 22</time>
-            </li>
-            <li class="row-static">
-              <span class="row-title mono">SFO → DFW</span>
-              <time class="row-meta mono" datetime="2026-10-19">Oct 19</time>
-            </li>
-            <li class="row-static">
-              <span class="row-title mono">LAX → BNA</span>
-              <time class="row-meta mono" datetime="2026-10-02">Oct 2</time>
-            </li>
-          </ol>
+          <div class="flight-map-frame">
+            <svg class="flight-map" viewBox="-70 0 1045 625" role="img" aria-labelledby="flight-map-title flight-map-description">
+              <title id="flight-map-title">U.S. flight map</title>
+              <desc id="flight-map-description">12 routes across 14 U.S. airports in 2026. The three most recent routes are highlighted. Alaska and Hawaii are shown as insets.</desc>
+              <use class="flight-map-land" href="assets/us-flight-basemap.svg#land" />
+              <use class="flight-map-borders" href="assets/us-flight-basemap.svg#borders" />
+              <!-- Airport coordinates from OurAirports, projected with Albers USA. -->
+              <g class="flight-map-routes flight-map-history">
+                <path data-cities="SFO" d="M91.6,373.1L34.6,265.1" />
+                <path data-cities="SFO" d="M34.6,265.1L99.3,396.9" />
+                <path data-cities="LAX SFO" d="M83.2,364.8L34.6,265.1" />
+                <path data-cities="SLC SFO" d="M227.1,234.4L34.6,265.1" />
+                <path data-cities="ORD SFO" d="M633.4,224.2L483.5,232.1L333.7,241.8L184.2,252.9L34.6,265.1" />
+                <path data-cities="NYC SFO" d="M873.9,216.5L768.8,219.8L663.8,223.8L558.8,228.8L453.8,234.6L348.9,241.2L244.1,248.6L34.6,265.1" />
+                <path d="M85.5,359.3L37.9,263.6" />
+                <path data-cities="SFO" d="M117.3,375.3L34.6,265.1" />
+                <path data-cities="LAX" d="M83.2,364.8L40.7,272.9" />
+              </g>
+              <g class="flight-map-routes">
+                <path data-cities="SFO NYC" d="M34.6,265.1L242.4,248.8L346.4,241.5L450.4,234.9L554.6,229.2L658.7,224.2L762.9,220.2L867.1,216.9" />
+                <path data-cities="SFO DFW" d="M34.6,265.1L256.1,351.6L478.4,437.7" />
+                <path data-cities="LAX BNA" d="M83.2,364.8L667,355.7" />
+              </g>
+              <g class="flight-map-pins">
+                <circle data-cities="BNA" cx="667.0" cy="355.7" r="6.5" />
+                <circle cx="85.5" cy="359.3" r="4.5" />
+                <circle data-cities="DFW" cx="478.4" cy="437.7" r="6.5" />
+                <circle data-cities="NYC" cx="867.1" cy="216.9" r="6.5" />
+                <circle data-cities="NYC" cx="873.9" cy="216.5" r="4.5" />
+                <circle data-cities="LAX" cx="83.2" cy="364.8" r="6.5" />
+                <circle cx="37.9" cy="263.6" r="4.5" />
+                <circle data-cities="ORD" cx="633.4" cy="224.2" r="4.5" />
+                <circle cx="117.3" cy="375.3" r="4.5" />
+                <circle cx="99.3" cy="396.9" r="4.5" />
+                <circle data-cities="SFO" cx="34.6" cy="265.1" r="6.5" />
+                <circle cx="40.7" cy="272.9" r="4.5" />
+                <circle data-cities="SLC" cx="227.1" cy="234.4" r="4.5" />
+                <circle cx="91.6" cy="373.1" r="4.5" />
+              </g>
+              <g class="flight-map-airports">
+                <text data-cities="SFO" x="16" y="273" text-anchor="end">SFO</text>
+                <text data-cities="LAX" x="65" y="373" text-anchor="end">LAX</text>
+                <text data-cities="NYC" x="895" y="224">NYC</text>
+                <text data-cities="DFW" x="478.4" y="475" text-anchor="middle">DFW</text>
+                <text data-cities="BNA" x="686" y="363">BNA</text>
+                <text data-cities="SLC" x="227.1" y="212" text-anchor="middle">SLC</text>
+                <text data-cities="ORD" x="633.4" y="262" text-anchor="middle">ORD</text>
+              </g>
+              <g class="flight-map-insets">
+                <text x="120" y="605">AK</text>
+                <text x="340" y="600">HI</text>
+              </g>
+            </svg>
+            <div class="flight-city-controls" data-flight-city-controls role="group" aria-label="City highlights" hidden>
+              <button class="flight-city" type="button" style="--city-x: 7.5%; --city-y: 42.4%" aria-label="San Francisco (SFO)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="SFO" data-name="San Francisco" data-note="Home base for Kinect. Across the Bay is Berkeley, where I studied CS and played squash."></button>
+              <button class="flight-city" type="button" style="--city-x: 12%; --city-y: 58.4%" aria-label="Los Angeles (LAX)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="LAX" data-name="Los Angeles" data-note="CPG town. We kicked off Good Commerce, Better Dinner here, getting brand founders and ecommerce operators around one table."></button>
+              <button class="flight-city" type="button" style="--city-x: 28.4%; --city-y: 35.7%" aria-label="Salt Lake City (SLC)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="SLC" data-name="Salt Lake City" data-note="Two days of workshops and meeting founders at Ecom Elevated. The rental car manager’s special turned out to be a Ram truck."></button>
+              <button class="flight-city" type="button" style="--city-x: 52.5%; --city-y: 72.8%" aria-label="Dallas–Fort Worth (DFW)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="DFW" data-name="Dallas–Fort Worth" data-note="Rooted Expo in Irving. I helped with AI and innovation for a trade show that gets emerging CPG brands in front of retail buyers."></button>
+              <button class="flight-city" type="button" style="--city-x: 67.3%; --city-y: 39.2%" aria-label="Chicago (ORD)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="ORD" data-name="Chicago" data-note="In town for a wedding weekend."></button>
+              <button class="flight-city" type="button" style="--city-x: 73.2%; --city-y: 57%" aria-label="Nashville (BNA)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="BNA" data-name="Nashville" data-note="Shoptalk Fall at Music City Center. The neon in Printers Alley made it into my camera roll."></button>
+              <button class="flight-city" type="button" style="--city-x: 92%; --city-y: 34.7%" aria-label="New York City area (NYC)" aria-controls="flight-city-note" aria-expanded="false"
+                data-city="NYC" data-name="New York / Newark" data-note="Home on the East Coast. I worked at MongoDB in New York, and I come back to catch up with friends."></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="flight-city-note" id="flight-city-note" hidden>
+              <p class="flight-city-name" data-flight-city-name></p>
+              <p class="muted" data-flight-city-note></p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -363,5 +373,6 @@
     <script src="js/places.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/squash.js" defer></script>
+    <script src="js/flights.js" defer></script>
   </body>
 </html>
