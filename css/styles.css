@@ -224,7 +224,6 @@ h1 {
 .flight-map-history { stroke-opacity: 0.48; stroke-width: 2.8; }
 .flight-map-pins { fill: var(--bg); stroke: var(--accent); stroke-width: 3.7; }
 .flight-map-airports { fill: var(--fg); }
-.flight-map-insets { fill: var(--muted); }
 .flight-city-controls { position: absolute; inset: 0; pointer-events: none; }
 .flight-city {
   position: absolute;

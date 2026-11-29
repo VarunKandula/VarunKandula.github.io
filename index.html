@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=ffcd7beff6" />
+    <link rel="stylesheet" href="css/styles.css?v=5e6bf6ba19" />
   </head>
   <body>
     <main class="page">
@@ -228,11 +228,11 @@
         <div data-flight-map>
           <p class="muted mono lede" title="Mileage estimated from airport-to-airport distances">24 flights · ~34,400 mi in 2026</p>
           <div class="flight-map-frame">
-            <svg class="flight-map" viewBox="-70 0 1045 625" role="img" aria-labelledby="flight-map-title flight-map-description">
+            <svg class="flight-map" viewBox="-52 0 1025 618" role="img" aria-labelledby="flight-map-title flight-map-description">
               <title id="flight-map-title">U.S. flight map</title>
-              <desc id="flight-map-description">12 routes across 14 U.S. airports in 2026. The three most recent routes are highlighted. Alaska and Hawaii are shown as insets.</desc>
-              <use class="flight-map-land" href="assets/us-flight-basemap.svg#land" />
-              <use class="flight-map-borders" href="assets/us-flight-basemap.svg#borders" />
+              <desc id="flight-map-description">12 routes across 14 U.S. airports in 2026. The three most recent routes are highlighted.</desc>
+              <use class="flight-map-land" href="assets/us-flight-basemap.svg?v=bc43649269#land" />
+              <use class="flight-map-borders" href="assets/us-flight-basemap.svg?v=bc43649269#borders" />
               <!-- Airport coordinates from OurAirports, projected with Albers USA. -->
               <g class="flight-map-routes flight-map-history">
                 <path data-cities="SFO" d="M91.6,373.1L34.6,265.1" />
@@ -275,25 +275,21 @@
                 <text data-cities="SLC" x="227.1" y="212" text-anchor="middle">SLC</text>
                 <text data-cities="ORD" x="633.4" y="262" text-anchor="middle">ORD</text>
               </g>
-              <g class="flight-map-insets">
-                <text x="120" y="605">AK</text>
-                <text x="340" y="600">HI</text>
-              </g>
             </svg>
             <div class="flight-city-controls" data-flight-city-controls role="group" aria-label="City highlights" hidden>
-              <button class="flight-city" type="button" style="--city-x: 7.5%; --city-y: 42.4%" aria-label="San Francisco (SFO)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 5.89%; --city-y: 42.88%" aria-label="San Francisco (SFO)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="SFO" data-name="San Francisco" data-note="Home base for Kinect. Across the Bay is Berkeley, where I studied CS and played squash."></button>
-              <button class="flight-city" type="button" style="--city-x: 12%; --city-y: 58.4%" aria-label="Los Angeles (LAX)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 10.48%; --city-y: 59.06%" aria-label="Los Angeles (LAX)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="LAX" data-name="Los Angeles" data-note="CPG town. We kicked off Good Commerce, Better Dinner here, getting brand founders and ecommerce operators around one table."></button>
-              <button class="flight-city" type="button" style="--city-x: 28.4%; --city-y: 35.7%" aria-label="Salt Lake City (SLC)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 27.20%; --city-y: 36.10%" aria-label="Salt Lake City (SLC)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="SLC" data-name="Salt Lake City" data-note="Two days of workshops and meeting founders at Ecom Elevated. The rental car manager’s special turned out to be a Ram truck."></button>
-              <button class="flight-city" type="button" style="--city-x: 52.5%; --city-y: 72.8%" aria-label="Dallas–Fort Worth (DFW)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 51.77%; --city-y: 73.62%" aria-label="Dallas–Fort Worth (DFW)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="DFW" data-name="Dallas–Fort Worth" data-note="Rooted Expo in Irving. I helped with AI and innovation for a trade show that gets emerging CPG brands in front of retail buyers."></button>
-              <button class="flight-city" type="button" style="--city-x: 67.3%; --city-y: 39.2%" aria-label="Chicago (ORD)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 66.86%; --city-y: 39.64%" aria-label="Chicago (ORD)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="ORD" data-name="Chicago" data-note="In town for a wedding weekend."></button>
-              <button class="flight-city" type="button" style="--city-x: 73.2%; --city-y: 57%" aria-label="Nashville (BNA)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 72.87%; --city-y: 57.65%" aria-label="Nashville (BNA)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="BNA" data-name="Nashville" data-note="Shoptalk Fall at Music City Center. The neon in Printers Alley made it into my camera roll."></button>
-              <button class="flight-city" type="button" style="--city-x: 92%; --city-y: 34.7%" aria-label="New York City area (NYC)" aria-controls="flight-city-note" aria-expanded="false"
+              <button class="flight-city" type="button" style="--city-x: 92.04%; --city-y: 35.09%" aria-label="New York City area (NYC)" aria-controls="flight-city-note" aria-expanded="false"
                 data-city="NYC" data-name="New York / Newark" data-note="Home on the East Coast. I worked at MongoDB in New York, and I come back to catch up with friends."></button>
             </div>
           </div>
