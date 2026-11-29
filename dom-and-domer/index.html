@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dom &amp; Domer | A benchmark for web agents</title>
+    <meta name="description" content="A 2024 UC Berkeley project that measures how well web agents select HTML elements and reach the intended page state." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <link rel="canonical" href="https://varunkandula.com/dom-and-domer/" />
+    <meta property="og:title" content="Dom &amp; Domer | A benchmark for web agents" />
+    <meta property="og:description" content="140 tasks across 35 websites. One benchmark for choosing a web element and reaching the right page state." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://varunkandula.com/dom-and-domer/" />
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../aipath/styles.css?v=759f825005" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the paper</a>
+
+    <header class="masthead" id="top">
+      <a class="back-link" href="../#building">Back to portfolio</a>
+      <nav class="site-nav" aria-label="Paper navigation">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z" />
+          </svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="paper" id="main">
+      <article aria-labelledby="paper-title">
+        <header class="paper-header">
+          <h1 id="paper-title">Dom &amp; Domer<br />A benchmark for web agents</h1>
+          <p class="byline">Dhruv Ahuja, Rahul Kumar, <a href="../">Varun Kandula</a>, and Agam Gupta</p>
+          <p class="publication-meta"><time datetime="2024-12-19">December 19, 2024</time><span aria-hidden="true"> / </span>UC Berkeley</p>
+          <div class="paper-links" aria-label="Paper and source code">
+            <a href="https://drive.google.com/file/d/1JKajGMzQRNucUJ6HjIeTX0NwA9npaIbL/view?usp=sharing">[ Full paper (PDF) ]</a>
+            <a href="https://github.com/dhruvahuja19/DOMe-and-DOMer-2">[ Benchmark code ]</a>
+          </div>
+        </header>
+
+        <section class="abstract reading-width" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>When a web agent fails a task, it helps to know whether it chose the wrong element or its action produced the wrong result. We built Dom &amp; Domer to score those two outcomes separately. The benchmark includes 140 click, type, and type-and-submit tasks across 35 websites. Each task has a reference HTML element and a screenshot of the intended end state.</p>
+        </section>
+
+        <figure class="pipeline" aria-labelledby="pipeline-caption">
+          <div class="pipeline-flow">
+            <div class="pipeline-stage">
+              <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="9" y="5" width="58" height="38" rx="1" />
+                <path d="M9 13h58M17 21h30m-30 7h38m-38 7h23" />
+              </svg>
+              <h3>Task and page</h3>
+              <p>Instruction + cleaned HTML</p>
+              <span class="stage-notation">input</span>
+            </div>
+            <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
+            <div class="pipeline-stage">
+              <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M15 17v14h18m8-10h20m-20 10h20" />
+                <rect x="9" y="5" width="24" height="12" rx="1" />
+                <rect x="33" y="25" width="33" height="13" rx="1" />
+              </svg>
+              <h3>Element choice</h3>
+              <p>Compare with the reference element</p>
+              <span class="stage-notation">20% of score</span>
+            </div>
+            <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
+            <div class="pipeline-stage">
+              <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M55 13h12v30H20V35" />
+                <rect x="9" y="5" width="46" height="30" rx="1" />
+                <path d="M9 13h46M17 20h25m-25 7h17" />
+              </svg>
+              <h3>Resulting page</h3>
+              <p>Compare with the expected end state</p>
+              <span class="stage-notation">80% of score</span>
+            </div>
+          </div>
+          <figcaption id="pipeline-caption"><span class="figure-number">Figure 1.</span> The benchmark scores the element a model chooses and the page state its action produces.</figcaption>
+        </figure>
+
+        <div class="reading-width">
+          <section class="paper-section" id="method" aria-labelledby="method-title">
+            <h2 id="method-title"><span class="section-number">1</span> Method</h2>
+            <div class="method-step">
+              <h3>Record the expected interaction</h3>
+              <p>We performed each task by hand, recorded the relevant HTML, and captured the final page. The tasks ranged from clicking a link to typing into a search field and submitting the query.</p>
+            </div>
+            <div class="method-step">
+              <h3>Run and score the action</h3>
+              <p>A model read the task and a cleaned version of the page HTML, then returned a structured action. Selenium ran that action in a browser. A language model compared the selected element and resulting page to their references, allowing for small differences in markup and appearance.</p>
+            </div>
+          </section>
+
+          <section class="paper-section" id="results" aria-labelledby="results-title">
+            <h2 id="results-title"><span class="section-number">2</span> Reported results</h2>
+            <p>In the paper’s results table, Gemini 1.5 Pro recorded more perfect scores and more scores of at least 0.8 than GPT-4 Turbo.</p>
+            <table class="implementation-table">
+              <caption class="visually-hidden">Selected columns from the original paper’s Table 1</caption>
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">Score = 1.0</th><th scope="col">Score ≥ 0.8</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">GPT-4 Turbo</th><td>13.49%</td><td>53.17%</td></tr>
+                <tr><th scope="row">Gemini 1.5 Pro</th><td>16.66%</td><td>73.80%</td></tr>
+              </tbody>
+            </table>
+            <p class="implementation-note">These are the thresholds reported in Table 1. The methods section defines success as a score strictly above 0.8, and the conclusion reverses the model ordering shown in the table.</p>
+          </section>
+
+          <section class="paper-section" id="discussion" aria-labelledby="discussion-title">
+            <h2 id="discussion-title"><span class="section-number">3</span> What this tells us</h2>
+            <p>A browser agent can reach the expected page even when its chosen element differs from the reference. Keeping the two scores visible helps distinguish that case from a run that ends on the wrong page. The benchmark focuses on individual actions, so its results describe those interactions rather than complete workflows.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="page-footer">
+      <a href="../#building">Back to portfolio</a>
+      <span>Dom &amp; Domer / Project archive / 2024</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
