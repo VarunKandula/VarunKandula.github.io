@@ -30,6 +30,6 @@ The user-provided screenshot and source are the visual and editorial authority. 
 
 The original handoff is in `.context/attachments/4OVCkk/varun-site.zip` and `.context/attachments/fcTKWZ/image.png` in the originating workspace. The restored source and images are tracked in this repository.
 
-Investment company names/descriptions and watch reference labels remain the placeholders supplied in the source. Actual investment details and watch references are not provided; do not invent them.
+Watch reference labels remain the placeholders supplied in the source. Actual watch references are not provided; do not invent them.
 
 AIPath's project description is grounded in `https://github.com/agamg/pareto` and `https://github.com/rahul7932/pear-backend`. Its illustrative request is labeled as such. Do not present resume metrics, RLHF, proposed customer use cases, or production reliability as verified results.

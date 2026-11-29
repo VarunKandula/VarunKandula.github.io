@@ -183,6 +183,6 @@ A native dialog provides protected keyboard focus for the optional game. It uses
 ### Don't:
 - **Don't** turn the open sections into a dashboard of cards.
 - **Don't** promote the clock's green status decoration into a general action color.
-- **Don't** treat supplied investment and watch-reference placeholders as reusable copy rules.
+- **Don't** treat supplied watch-reference placeholders as reusable copy rules.
 
 Not canonized: content placeholders and page-specific stagger timings are retained source details, not reusable design rules. No craft-floor refusal is promoted into the system; the uppercase labels are actual section headings, not eyebrows.

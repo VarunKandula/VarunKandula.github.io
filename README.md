@@ -21,7 +21,7 @@ Open [localhost:8000](http://localhost:8000).
 - `js/squash.js`: the small rally game hidden in the Squash interest tag.
 - `assets/`: the supplied avatar and portrait.
 
-The investment company names and watch reference labels are placeholders from the supplied source. Replace them in `index.html` when the details are ready.
+The watch reference labels are placeholders from the supplied source. Replace them in `index.html` when the details are ready.
 
 Stylesheet URLs include the first 10 characters of the file's SHA-256 hash as a version query. Refresh those values after CSS edits so returning visitors receive the updated styles.
 
