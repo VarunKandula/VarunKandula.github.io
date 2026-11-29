@@ -209,6 +209,22 @@ h1 {
 .watch-cap b { font-weight: 500; }
 .watch-cap span { color: var(--muted); font-size: 12.5px; }
 .hand { transform-origin: 50px 50px; }
+
+/* flight log */
+.flight-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  font: 24px var(--mono);
+}
+.flight-map-land { fill: var(--hover); stroke: var(--faint); stroke-width: 2.8; }
+.flight-map-borders { fill: none; stroke: color-mix(in srgb, var(--faint) 75%, var(--bg)); stroke-width: 1.8; }
+.flight-map-routes { fill: none; stroke: var(--accent); stroke-width: 3.7; stroke-linejoin: round; }
+.flight-map-history { stroke-opacity: 0.48; stroke-width: 2.8; }
+.flight-map-pins { fill: var(--bg); stroke: var(--accent); stroke-width: 3.7; }
+.flight-map-airports { fill: var(--fg); }
+.flight-map-insets { fill: var(--muted); }
 .case { fill: var(--bg); stroke: var(--fg); }
 .ink { fill: var(--fg); }
 .ink-s { stroke: var(--fg); }
@@ -357,6 +373,7 @@ h1 {
   .places { grid-column: 1 / -1; grid-row: 2; width: fit-content; }
   .block { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
   .watches { grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
+  .flight-map { font-size: 34px; }
   .row-main { flex-direction: column; gap: 0; }
   .row-title { white-space: normal; }
 }

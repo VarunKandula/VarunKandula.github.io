@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=ea61a8c3df" />
+    <link rel="stylesheet" href="css/styles.css?v=9a77183c7d" />
   </head>
   <body>
     <main class="page">
@@ -223,7 +223,80 @@
         </div>
       </section>
 
-      <section class="block rise" id="interests" style="--d: 6">
+      <section class="block rise" id="flights" style="--d: 6" aria-labelledby="flights-title">
+        <h2 class="label mono" id="flights-title">Flight log</h2>
+        <div>
+          <p class="muted mono lede" title="Mileage estimated from airport-to-airport distances">24 flights · ~34,400 mi in 2026</p>
+          <svg class="flight-map" viewBox="-70 0 1045 625" role="img" aria-labelledby="flight-map-title flight-map-description">
+            <title id="flight-map-title">U.S. flight map</title>
+            <desc id="flight-map-description">12 routes across 14 U.S. airports in 2026. The three most recent routes are highlighted. Alaska and Hawaii are shown as insets.</desc>
+            <use class="flight-map-land" href="assets/us-flight-basemap.svg#land" />
+            <use class="flight-map-borders" href="assets/us-flight-basemap.svg#borders" />
+            <!-- Airport coordinates from OurAirports, projected with Albers USA. -->
+            <g class="flight-map-routes flight-map-history">
+              <path d="M91.6,373.1L34.6,265.1" />
+              <path d="M34.6,265.1L99.3,396.9" />
+              <path d="M83.2,364.8L34.6,265.1" />
+              <path d="M227.1,234.4L34.6,265.1" />
+              <path d="M633.4,224.2L483.5,232.1L333.7,241.8L184.2,252.9L34.6,265.1" />
+              <path d="M873.9,216.5L768.8,219.8L663.8,223.8L558.8,228.8L453.8,234.6L348.9,241.2L244.1,248.6L34.6,265.1" />
+              <path d="M85.5,359.3L37.9,263.6" />
+              <path d="M117.3,375.3L34.6,265.1" />
+              <path d="M83.2,364.8L40.7,272.9" />
+            </g>
+            <g class="flight-map-routes">
+              <path d="M34.6,265.1L242.4,248.8L346.4,241.5L450.4,234.9L554.6,229.2L658.7,224.2L762.9,220.2L867.1,216.9" />
+              <path d="M34.6,265.1L256.1,351.6L478.4,437.7" />
+              <path d="M83.2,364.8L667,355.7" />
+            </g>
+            <g class="flight-map-pins">
+              <circle cx="667.0" cy="355.7" r="6.5" />
+              <circle cx="85.5" cy="359.3" r="4.5" />
+              <circle cx="478.4" cy="437.7" r="6.5" />
+              <circle cx="867.1" cy="216.9" r="6.5" />
+              <circle cx="873.9" cy="216.5" r="4.5" />
+              <circle cx="83.2" cy="364.8" r="6.5" />
+              <circle cx="37.9" cy="263.6" r="4.5" />
+              <circle cx="633.4" cy="224.2" r="4.5" />
+              <circle cx="117.3" cy="375.3" r="4.5" />
+              <circle cx="99.3" cy="396.9" r="4.5" />
+              <circle cx="34.6" cy="265.1" r="6.5" />
+              <circle cx="40.7" cy="272.9" r="4.5" />
+              <circle cx="227.1" cy="234.4" r="4.5" />
+              <circle cx="91.6" cy="373.1" r="4.5" />
+            </g>
+            <g class="flight-map-airports">
+              <text x="16" y="273" text-anchor="end">SFO</text>
+              <text x="65" y="373" text-anchor="end">LAX</text>
+              <text x="895" y="224">NYC</text>
+              <text x="478.4" y="475" text-anchor="middle">DFW</text>
+              <text x="686" y="363">BNA</text>
+              <text x="227.1" y="212" text-anchor="middle">SLC</text>
+              <text x="633.4" y="262" text-anchor="middle">ORD</text>
+            </g>
+            <g class="flight-map-insets">
+              <text x="120" y="605">AK</text>
+              <text x="340" y="600">HI</text>
+            </g>
+          </svg>
+          <ol class="rows" aria-label="Recent completed flights">
+            <li class="row-static">
+              <span class="row-title mono">SFO → EWR</span>
+              <time class="row-meta mono" datetime="2026-11-22">Nov 22</time>
+            </li>
+            <li class="row-static">
+              <span class="row-title mono">SFO → DFW</span>
+              <time class="row-meta mono" datetime="2026-10-19">Oct 19</time>
+            </li>
+            <li class="row-static">
+              <span class="row-title mono">LAX → BNA</span>
+              <time class="row-meta mono" datetime="2026-10-02">Oct 2</time>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block rise" id="interests" style="--d: 7">
         <h2 class="label mono">Interests</h2>
         <ul class="tags">
           <li data-squash-trigger>Squash <span>played D1</span></li>
@@ -237,7 +310,7 @@
         </ul>
       </section>
 
-      <footer class="block foot rise" style="--d: 7">
+      <footer class="block foot rise" style="--d: 8">
         <h2 class="label mono">Elsewhere</h2>
         <div>
           <ul class="links">
