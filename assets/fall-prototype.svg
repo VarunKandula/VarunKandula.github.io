@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="3D-rendered reconstruction of the 2022 fall detection prototype: a corner-mounted camera above a Raspberry Pi in a room corner, with a shaded field-of-view cone on the floor.">
+  <defs>
+    <radialGradient id="lens" cx="38%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#9fc7e8"/>
+      <stop offset="45%" stop-color="#3b6ea5"/>
+      <stop offset="100%" stop-color="#10181f"/>
+    </radialGradient>
+    <linearGradient id="fov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd27d" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f5f1"/>
+      <stop offset="100%" stop-color="#e7e6df"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efeee8"/>
+      <stop offset="100%" stop-color="#deddd4"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3e2d9"/>
+      <stop offset="100%" stop-color="#cfcec2"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- room -->
+  <polygon points="80,80 400,130 400,330 80,380" fill="url(#wallL)"/>
+  <polygon points="400,130 720,80 720,380 400,330" fill="url(#wallR)"/>
+  <polygon points="80,380 400,330 720,380 400,460" fill="url(#floor)"/>
+  <!-- baseboards -->
+  <polyline points="80,356 400,306 400,320 80,370" fill="#c9c8bd" opacity="0.8"/>
+  <polyline points="400,306 720,356 720,370 400,320" fill="#c4c3b6" opacity="0.8"/>
+  <!-- floor seams -->
+  <polyline points="150,382 400,344 650,382" fill="none" stroke="#b9b8ac" stroke-width="1" opacity="0.7"/>
+  <polyline points="80,404 400,372 720,404" fill="none" stroke="#b9b8ac" stroke-width="1" opacity="0.5"/>
+  <!-- window on left wall -->
+  <rect x="140" y="150" width="110" height="120" fill="#dfe9ef" stroke="#b9b8ac" stroke-width="1.5" transform="skewY(8)"/>
+  <line x1="195" y1="150" x2="195" y2="270" stroke="#b9b8ac" stroke-width="1.5" transform="skewY(8)"/>
+
+  <!-- field of view -->
+  <polygon points="340,175 185,398 565,398" fill="url(#fov)"/>
+  <path d="M340 175L185 398M340 175L565 398" stroke="#e0a53c" stroke-width="1.5" stroke-dasharray="6 5" fill="none" opacity="0.8"/>
+  <ellipse cx="375" cy="398" rx="192" ry="26" fill="#ffd27d" opacity="0.14"/>
+  <ellipse cx="375" cy="398" rx="192" ry="26" fill="none" stroke="#e0a53c" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>
+
+  <!-- fallen person -->
+  <g transform="translate(455,388) rotate(-6)">
+    <ellipse cx="36" cy="14" rx="52" ry="8" fill="#000" opacity="0.18" filter="url(#soft)"/>
+    <rect x="0" y="0" width="66" height="16" rx="8" fill="#5a5a52"/>
+    <circle cx="76" cy="8" r="9" fill="#5a5a52"/>
+    <path d="M14 0l-10 -10" stroke="#5a5a52" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- camera mount -->
+  <rect x="300" y="146" width="84" height="10" fill="#8f8e84"/>
+  <rect x="330" y="156" width="8" height="12" fill="#6d6c62"/>
+
+  <!-- camera body: top, side, front -->
+  <polygon points="300,168 314,154 398,154 384,168" fill="#7a796d"/>
+  <polygon points="384,168 398,154 398,204 384,218" fill="#5c5b52"/>
+  <rect x="300" y="168" width="84" height="50" fill="#84837a"/>
+  <!-- lens -->
+  <circle cx="342" cy="193" r="16" fill="url(#lens)"/>
+  <circle cx="342" cy="193" r="16" fill="none" stroke="#2a2a24" stroke-width="2"/>
+  <circle cx="342" cy="193" r="6" fill="#0a0f14"/>
+  <circle cx="337" cy="188" r="2.4" fill="#cfe6f7" opacity="0.9"/>
+  <!-- camera details -->
+  <rect x="360" y="176" width="14" height="4" fill="#5c5b52"/>
+  <rect x="360" y="184" width="14" height="4" fill="#5c5b52"/>
+  <circle cx="378" cy="210" r="2.6" fill="#7fd08a"/>
+
+  <!-- cable -->
+  <path d="M342 218v10c0 6 -8 6 -8 12" fill="none" stroke="#3a3a32" stroke-width="3"/>
+
+  <!-- Raspberry Pi enclosure -->
+  <ellipse cx="344" cy="278" rx="52" ry="9" fill="#000" opacity="0.16" filter="url(#soft)"/>
+  <polygon points="300,242 314,228 398,228 384,242" fill="#3f3e37"/>
+  <polygon points="384,242 398,228 398,262 384,276" fill="#31302b"/>
+  <rect x="300" y="242" width="84" height="34" fill="#4a4942"/>
+  <!-- vents + ports -->
+  <rect x="308" y="250" width="30" height="3" fill="#2f2e29"/>
+  <rect x="308" y="258" width="30" height="3" fill="#2f2e29"/>
+  <rect x="308" y="266" width="30" height="3" fill="#2f2e29"/>
+  <rect x="344" y="250" width="22" height="10" fill="#262521"/>
+  <rect x="370" y="250" width="10" height="10" fill="#262521"/>
+  <circle cx="376" cy="268" r="3" fill="#7fd08a"/>
+  <circle cx="367" cy="268" r="3" fill="#ffd27d"/>
+
+  <!-- labels -->
+  <text x="410" y="180" fill="#4c4b43" font-family="monospace" font-size="12">camera</text>
+  <line x1="392" y1="184" x2="406" y2="184" stroke="#b9b8ac" stroke-width="1.5"/>
+  <text x="410" y="252" fill="#4c4b43" font-family="monospace" font-size="12">Raspberry Pi</text>
+  <line x1="392" y1="256" x2="406" y2="256" stroke="#b9b8ac" stroke-width="1.5"/>
+  <text x="375" y="440" fill="#7a5c1e" font-family="monospace" font-size="12">monitored floor</text>
+</svg>
