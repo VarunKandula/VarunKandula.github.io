@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fall Detection Camera | An autonomous vision system for spotting falls in older adults</title>
+    <meta name="description" content="A 2022 home project that pairs a Raspberry Pi camera with on-device computer vision to spot falls in older adults without wearables." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <link rel="canonical" href="https://varunkandula.com/fall-detection/" />
+    <meta property="og:title" content="Fall Detection Camera | An autonomous vision system for spotting falls in older adults" />
+    <meta property="og:description" content="Raspberry Pi camera plus on-device computer vision that watches a room and flags falls — no wearable, no cloud video." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://varunkandula.com/fall-detection/" />
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../aipath/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the paper</a>
+
+    <header class="masthead" id="top">
+      <a class="back-link" href="../#building">Back to portfolio</a>
+      <nav class="site-nav" aria-label="Paper navigation">
+        <a href="#method">Method</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#patent">Patent</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+          <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z" />
+          </svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="paper" id="main">
+      <article aria-labelledby="paper-title">
+        <header class="paper-header">
+          <h1 id="paper-title">Fall Detection Camera<br />An autonomous vision system for spotting falls in older adults</h1>
+          <p class="byline">Varun Kandula</p>
+          <p class="publication-meta"><time datetime="2022">2022</time><span aria-hidden="true"> / </span>Personal project</p>
+          <div class="paper-links" aria-label="Project details">
+            <a href="#method">[ Method ]</a>
+            <a href="#patent">[ Patent — pending ]</a>
+          </div>
+        </header>
+
+        <section class="abstract reading-width" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>Falls are the most common way older adults get hurt at home, and most monitor them with pendants people rarely wear. We built a camera that watches one room from the corner and decides — on the device — whether a fall happened. A Raspberry Pi captures frames, a lightweight computer-vision pipeline tracks a person’s posture and vertical motion over time, and a small temporal classifier flags the fall pattern. No video leaves the room. When the pattern holds past a confirmation window, the system raises a local alarm and notifies a caregiver.</p>
+        </section>
+
+        <figure class="pipeline" aria-labelledby="prototype-caption">
+          <svg viewBox="0 0 640 330" width="100%" height="auto" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Illustrative reconstruction of the 2022 prototype: a camera on a wall mount in a room corner, a Raspberry Pi below it, and a dashed field-of-view cone pointing toward the floor." role="img">
+            <!-- room -->
+            <path d="M40 20h560v250h-560z" />
+            <path d="M40 270h560" />
+            <!-- corner line -->
+            <path d="M320 20v250" stroke-dasharray="3 5" />
+            <!-- mount -->
+            <rect x="300" y="70" width="40" height="12" />
+            <path d="M320 82v22" />
+            <!-- camera -->
+            <rect x="296" y="104" width="48" height="30" rx="3" />
+            <circle cx="320" cy="119" r="9" />
+            <circle cx="320" cy="119" r="3.5" />
+            <path d="M337 112h5" />
+            <!-- Pi enclosure -->
+            <rect x="292" y="150" width="56" height="34" rx="3" />
+            <path d="M304 160h32m-32 8h32m-32 8h20" />
+            <circle cx="340" cy="176" r="2.5" />
+            <!-- cable -->
+            <path d="M320 134v16" stroke-dasharray="2 3" />
+            <!-- FOV cone -->
+            <path d="M320 119L150 270M320 119L490 270" stroke-dasharray="5 5" stroke-width="1" />
+            <!-- person: standing -->
+            <path d="M200 230h0" stroke="none" />
+            <circle cx="200" cy="190" r="7" />
+            <path d="M200 197v22m0-16l-12 8m12-8l12 8m-12 8l-9 22m9-22l9 22" />
+            <!-- person: fallen -->
+            <circle cx="430" cy="248" r="7" />
+            <path d="M437 246l26 12m-26 0l-22 4m22-4l14 8m-14-8l20 2" />
+            <!-- floor fall marker -->
+            <path d="M410 264h70" stroke-dasharray="2 3" />
+            <!-- labels -->
+            <text x="48" y="40" fill="currentColor" stroke="none" font-family="monospace" font-size="11">camera</text>
+            <text x="292" y="200" fill="currentColor" stroke="none" font-family="monospace" font-size="11">Raspberry Pi</text>
+            <text x="150" y="200" fill="currentColor" stroke="none" font-family="monospace" font-size="11">watching</text>
+            <text x="430" y="285" fill="currentColor" stroke="none" font-family="monospace" font-size="11">fall</text>
+          </svg>
+          <figcaption id="prototype-caption"><span class="figure-number">Figure 1.</span> Early prototype, 2022 (illustrative reconstruction). A corner-mounted camera feeds a Raspberry Pi below it; the dashed cone marks the monitored floor area.</figcaption>
+        </figure>
+
+        <div class="reading-width">
+          <section class="paper-section" id="method" aria-labelledby="method-title">
+            <h2 id="method-title"><span class="section-number">1</span> Method</h2>
+
+            <div class="method-step">
+              <h3>1.1 Capture</h3>
+              <p>The camera sits high in a corner and points down at the floor — the whole point of a fall is what happens at floor level. A wide-angle module covers most of a living room or bedroom from one mount. Frames stay on the Pi; the project never uploads raw video anywhere.</p>
+            </div>
+
+            <div class="method-step">
+              <h3>1.2 On-device vision</h3>
+              <p>A lightweight vision pipeline runs continuously on the Pi: find the person, read posture and vertical displacement across a short sliding window, and classify the pattern. A slow sit is not a fall; a fast drop to the floor followed by lying still is. That distinction — motion over time, not a single frame — is the whole system.</p>
+            </div>
+
+            <div class="method-step">
+              <h3>1.3 Alert</h3>
+              <p>A candidate fall starts a confirmation timer (about ten seconds of lying still). If the person gets back up inside the window, nothing fires. If not, the unit sounds a local alarm and sends a notification to the caregiver’s phone.</p>
+            </div>
+          </section>
+
+          <figure class="pipeline" aria-labelledby="pipeline-caption">
+            <div class="pipeline-flow">
+              <div class="pipeline-stage">
+                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <rect x="14" y="10" width="48" height="28" rx="3" />
+                  <circle cx="38" cy="24" r="8" />
+                  <circle cx="38" cy="24" r="3" />
+                </svg>
+                <h3>Capture</h3>
+                <p>Corner camera, local frames</p>
+                <span class="stage-notation">on-device only</span>
+              </div>
+              <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
+              <div class="pipeline-stage">
+                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="20" cy="16" r="4" />
+                  <path d="M20 20v8m0-6l-6 5m6-5l6 5m-6 6l-5 8m5-8l5 8" />
+                  <path d="M40 14h26m-26 8h26m-26 8h26" stroke-dasharray="3 3" />
+                </svg>
+                <h3>Analyze</h3>
+                <p>Posture + vertical motion over time</p>
+                <span class="stage-notation">sliding window</span>
+              </div>
+              <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
+              <div class="pipeline-stage">
+                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <path d="M38 8v10m0 0a9 9 0 0 1 9 9v11H29V27a9 9 0 0 1 9-9Z" />
+                  <path d="M30 42h16" />
+                </svg>
+                <h3>Alert</h3>
+                <p>Confirm, then notify caregiver</p>
+                <span class="stage-notation">~10 s window</span>
+              </div>
+            </div>
+            <figcaption id="pipeline-caption"><span class="figure-number">Figure 2.</span> The pipeline is entirely on-device: capture, temporal classification, then a confirmed alert.</figcaption>
+          </figure>
+
+          <section class="paper-section" id="coverage" aria-labelledby="coverage-title">
+            <h2 id="coverage-title"><span class="section-number">2</span> Room coverage</h2>
+            <p>One unit covers one room. The corner mount puts the widest floor area inside the frame and keeps furniture out of the way — the top-down plan below shows what the cone actually covers.</p>
+            <figure class="pipeline" aria-labelledby="plan-caption">
+              <svg viewBox="0 0 640 300" width="100%" height="auto" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Top-down plan of a room showing camera coverage: a room outline with the camera at the top corner, a dashed field-of-view wedge, and rectangles for a bed and chair." role="img">
+                <rect x="80" y="20" width="480" height="240" />
+                <!-- camera at corner -->
+                <rect x="80" y="20" width="20" height="20" />
+                <text x="108" y="36" fill="currentColor" stroke="none" font-family="monospace" font-size="11">camera</text>
+                <!-- FOV wedge -->
+                <path d="M90 40L400 260L120 260Z" stroke-dasharray="5 5" stroke-width="1" />
+                <!-- bed -->
+                <rect x="420" y="180" width="120" height="60" />
+                <path d="M420 196h120" />
+                <text x="428" y="216" fill="currentColor" stroke="none" font-family="monospace" font-size="11">bed</text>
+                <!-- chair -->
+                <rect x="430" y="50" width="50" height="50" />
+                <path d="M430 50v50M480 50v50" />
+                <text x="436" y="78" fill="currentColor" stroke="none" font-family="monospace" font-size="11">chair</text>
+                <!-- rug / floor zone -->
+                <rect x="160" y="120" width="180" height="100" stroke-dasharray="3 4" />
+                <text x="172" y="174" fill="currentColor" stroke="none" font-family="monospace" font-size="11">open floor</text>
+              </svg>
+              <figcaption id="plan-caption"><span class="figure-number">Figure 3.</span> Coverage plan (top-down). The dashed wedge is the monitored area; the open floor is where detection is most reliable.</figcaption>
+            </figure>
+          </section>
+
+          <section class="paper-section" id="patent" aria-labelledby="patent-title">
+            <h2 id="patent-title"><span class="section-number">3</span> Patent</h2>
+            <p>Work on the system began in 2022. A patent application covering the on-device fall-detection approach was filed and is <strong>pending</strong>; I’m not claiming it as granted. If you have the filing number or date handy, it goes here.</p>
+            <p class="implementation-note">This is a reconstruction note, not a lab report: the original device photos, code, and measurements lived in a personal archive I couldn’t locate. Figures 1–3 are illustrative drawings of the 2022 build, and the method above is reconstructed from what I remember of it. The system was a home project, not a medical device, and was never clinically validated.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="page-footer">
+      <a href="../#building">Back to portfolio</a>
+      <span>Fall Detection Camera / Project archive / 2022</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
