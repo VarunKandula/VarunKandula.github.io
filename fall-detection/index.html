@@ -14,9 +14,8 @@
     <meta property="og:url" content="https://varunkandula.com/fall-detection/" />
     <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../aipath/styles.css" />
-    <style>
-      .prototype-render { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
-    </style>
+    <link rel="stylesheet" href="visuals.css?v=7418112608" />
+    <script src="visuals.js?v=506b186b44" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the paper</a>
@@ -56,9 +55,22 @@
           <p>Falls are the most common way older adults get hurt at home, and most monitor them with pendants people rarely wear. We built a camera that watches one room from the corner and decides — on the device — whether a fall happened. A Raspberry Pi captures frames, a lightweight computer-vision pipeline tracks a person’s posture and vertical motion over time, and a small temporal classifier flags the fall pattern. No video leaves the room. When the pattern holds past a confirmation window, the system raises a local alarm and notifies a caregiver.</p>
         </section>
 
-        <figure class="pipeline" aria-labelledby="prototype-caption">
-          <img class="prototype-render" src="../assets/fall-prototype.svg" alt="3D-rendered reconstruction of the 2022 prototype: a corner-mounted camera above a Raspberry Pi in a room corner, with a shaded field-of-view cone covering the floor where a person has fallen." width="800" height="520" />
-          <figcaption id="prototype-caption"><span class="figure-number">Figure 1.</span> Early prototype, 2022 (3D-rendered reconstruction — the original photos were lost). A corner-mounted camera feeds a Raspberry Pi below it; the shaded cone marks the monitored floor area.</figcaption>
+        <figure class="pipeline prototype-figure" aria-labelledby="prototype-caption">
+          <div class="prototype-photos">
+            <div>
+              <a class="prototype-photo-link" href="../assets/fall-detection/bench-prototype.webp" target="_blank" rel="noopener" aria-label="View the bench prototype reconstruction at full size (opens a new tab)">
+                <img class="prototype-render" src="../assets/fall-detection/bench-prototype.webp" alt="AI-generated reconstruction of a Raspberry Pi camera prototype on a workbench: exposed board, ribbon cable, black camera bracket, and clear acrylic base." width="1600" height="900" decoding="async" />
+              </a>
+              <p class="prototype-label">(a) On the bench</p>
+            </div>
+            <div>
+              <a class="prototype-photo-link" href="../assets/fall-detection/room-installation.webp" target="_blank" rel="noopener" aria-label="View the room installation reconstruction at full size (opens a new tab)">
+                <img class="prototype-render" src="../assets/fall-detection/room-installation.webp" alt="AI-generated reconstruction of the same camera and Raspberry Pi mounted high on a room wall, with the lens angled toward the floor." width="1600" height="900" decoding="async" />
+              </a>
+              <p class="prototype-label">(b) In the room</p>
+            </div>
+          </div>
+          <figcaption id="prototype-caption"><span class="figure-number">Figure 1.</span> A camera, a ribbon cable, and a Raspberry Pi. AI-generated reconstructions of the prototype concept; these are not original photographs of the 2022 build.</figcaption>
         </figure>
 
         <div class="reading-width">
@@ -81,48 +93,104 @@
             </div>
           </section>
 
-          <figure class="pipeline" aria-labelledby="pipeline-caption">
-            <div class="pipeline-flow">
-              <div class="pipeline-stage">
-                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <rect x="14" y="10" width="48" height="28" rx="3" />
-                  <circle cx="38" cy="24" r="8" />
-                  <circle cx="38" cy="24" r="3" />
-                </svg>
-                <h3>Capture</h3>
-                <p>Corner camera, local frames</p>
-                <span class="stage-notation">on-device only</span>
+          <figure class="pipeline detection-figure" id="detection-sequence" aria-labelledby="pipeline-caption">
+            <div class="detection-demo" data-detection-demo data-phase="capture">
+              <div class="demo-heading">
+                <span>Detection sequence</span>
+                <span class="demo-annotation">Illustrative · not recorded footage</span>
               </div>
-              <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
-              <div class="pipeline-stage">
-                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <circle cx="20" cy="16" r="4" />
-                  <path d="M20 20v8m0-6l-6 5m6-5l6 5m-6 6l-5 8m5-8l5 8" />
-                  <path d="M40 14h26m-26 8h26m-26 8h26" stroke-dasharray="3 3" />
-                </svg>
-                <h3>Analyze</h3>
-                <p>Posture + vertical motion over time</p>
-                <span class="stage-notation">sliding window</span>
+              <svg class="detection-scene" viewBox="0 0 660 310" width="660" height="310" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-labelledby="scene-title scene-desc">
+                <title id="scene-title">From a change in posture to a caregiver alert</title>
+                <desc id="scene-desc">A corner camera sends frames to a Raspberry Pi. The illustrated person moves from standing to lying on the floor. After a confirmation interval, the diagram highlights an alert to a caregiver. This is a synthetic explanatory sequence, not a working detector.</desc>
+                <g class="room-lines">
+                  <path d="M38 273V52H488M38 273H488" />
+                  <path d="M38 245H488" stroke-dasharray="2 6" />
+                  <path d="M510 52V273" stroke-dasharray="3 6" />
+                </g>
+                <path class="camera-coverage" d="M88 82L224 273H486Z" />
+                <g class="camera-device">
+                  <path d="M38 74H58M51 74V87" />
+                  <rect x="59" y="67" width="27" height="23" rx="2" />
+                  <path d="m86 72 10 4v12l-10-4" />
+                  <circle cx="72" cy="78" r="5" />
+                  <path d="M71 90V119" />
+                  <rect x="55" y="119" width="34" height="44" rx="2" />
+                  <rect x="63" y="130" width="13" height="13" />
+                  <path d="M59 152h7m5 0h7m-15-33v-5m8 5v-5" />
+                </g>
+                <g class="scene-label" fill="currentColor" stroke="none">
+                  <text x="109" y="80">camera</text>
+                  <text x="108" y="142">Raspberry Pi</text>
+                  <text x="108" y="159" class="scene-note">local processing</text>
+                  <text x="38" y="296">room / one camera</text>
+                </g>
+                <g class="tracked-person" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                  <path class="track-bounds" data-track-box d="M272 122V107H287M313 107H328V122M328 257V272H313M287 272H272V257" stroke-width="1" />
+                  <circle data-joint="head" cx="300" cy="123" r="9" />
+                  <path data-bone="head:neck" d="M300 123L300 143" />
+                  <path data-bone="leftShoulder:rightShoulder" d="M286 148L314 148" />
+                  <path data-bone="neck:hip" d="M300 143L300 197" />
+                  <path data-bone="leftShoulder:leftElbow:leftWrist" d="M286 148L279 171L275 194" />
+                  <path data-bone="rightShoulder:rightElbow:rightWrist" d="M314 148L321 171L325 194" />
+                  <path data-bone="hip:leftKnee:leftAnkle" d="M300 197L290 230L285 264" />
+                  <path data-bone="hip:rightKnee:rightAnkle" d="M300 197L312 230L318 264" />
+                  <g class="pose-joints" stroke-width="1.2">
+                    <circle data-joint="neck" cx="300" cy="143" r="2.5" />
+                    <circle data-joint="leftShoulder" cx="286" cy="148" r="2.5" />
+                    <circle data-joint="rightShoulder" cx="314" cy="148" r="2.5" />
+                    <circle data-joint="leftElbow" cx="279" cy="171" r="2.5" />
+                    <circle data-joint="rightElbow" cx="321" cy="171" r="2.5" />
+                    <circle data-joint="leftWrist" cx="275" cy="194" r="2.5" />
+                    <circle data-joint="rightWrist" cx="325" cy="194" r="2.5" />
+                    <circle data-joint="hip" cx="300" cy="197" r="2.5" />
+                    <circle data-joint="leftKnee" cx="290" cy="230" r="2.5" />
+                    <circle data-joint="rightKnee" cx="312" cy="230" r="2.5" />
+                    <circle data-joint="leftAnkle" cx="285" cy="264" r="2.5" />
+                    <circle data-joint="rightAnkle" cx="318" cy="264" r="2.5" />
+                  </g>
+                </g>
+                <g class="caregiver-device">
+                  <rect x="550" y="123" width="48" height="85" rx="5" />
+                  <path d="M567 131h14m-11 68h8" />
+                  <path class="phone-idle" d="M562 162h24m-24 8h17" />
+                  <g class="phone-alert">
+                    <path d="M566 176h16l-3-5v-8a5 5 0 0 0-10 0v8Z" />
+                    <path d="M572 180h4m-13-22-3-3m25 3 3-3" />
+                  </g>
+                  <text class="scene-label" x="574" y="232" fill="currentColor" stroke="none" text-anchor="middle">caregiver</text>
+                </g>
+                <path class="alert-connection" d="M489 166h47m-5-5 5 5-5 5" stroke-dasharray="3 4" />
+              </svg>
+              <div class="demo-readout">
+                <span class="demo-state" data-demo-state>Monitoring</span>
+                <span class="demo-detail" data-demo-detail>Posture is tracked across local frames.</span>
               </div>
-              <svg class="pipeline-arrow" viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h44m-5-5 5 5-5 5" /></svg>
-              <div class="pipeline-stage">
-                <svg class="stage-drawing" viewBox="0 0 76 48" width="76" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <path d="M38 8v10m0 0a9 9 0 0 1 9 9v11H29V27a9 9 0 0 1 9-9Z" />
-                  <path d="M30 42h16" />
-                </svg>
-                <h3>Alert</h3>
-                <p>Confirm, then notify caregiver</p>
-                <span class="stage-notation">~10 s window</span>
+              <div class="demo-controls" data-demo-controls hidden>
+                <div class="demo-transport">
+                  <button type="button" class="demo-play" data-demo-play aria-controls="detection-sequence">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path data-play-icon d="m5 3 7 5-7 5Z" /></svg>
+                    <span data-play-label>Play</span>
+                  </button>
+                  <input class="demo-timeline" data-demo-timeline type="range" min="0" max="18000" step="100" value="0" aria-label="Position in the illustrative detection sequence" />
+                  <output class="demo-time" data-demo-time aria-live="off">0:00 / 0:18</output>
+                </div>
+                <div class="demo-stages" role="group" aria-label="Jump to a stage in the sequence">
+                  <button type="button" data-stage="0" aria-pressed="true">Capture</button>
+                  <button type="button" data-stage="1" aria-pressed="false">Detect</button>
+                  <button type="button" data-stage="2" aria-pressed="false">Confirm</button>
+                  <button type="button" data-stage="3" aria-pressed="false">Alert</button>
+                </div>
               </div>
+              <noscript><p class="demo-static-note">Camera → local posture analysis → confirmation window → caregiver alert.</p></noscript>
             </div>
-            <figcaption id="pipeline-caption"><span class="figure-number">Figure 2.</span> The pipeline is entirely on-device: capture, temporal classification, then a confirmed alert.</figcaption>
+            <figcaption id="pipeline-caption"><span class="figure-number">Figure 2.</span> A change in posture is a candidate, not an immediate alarm. The sequence illustrates capture, detection, confirmation, and notification. Movement and timing are illustrative, not measured results.</figcaption>
           </figure>
 
           <section class="paper-section" id="coverage" aria-labelledby="coverage-title">
             <h2 id="coverage-title"><span class="section-number">2</span> Room coverage</h2>
             <p>One unit covers one room. The corner mount puts the widest floor area inside the frame and keeps furniture out of the way — the top-down plan below shows what the cone actually covers.</p>
             <figure class="pipeline" aria-labelledby="plan-caption">
-              <svg viewBox="0 0 640 300" width="100%" height="auto" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Top-down plan of a room showing camera coverage: a room outline with the camera at the top corner, a dashed field-of-view wedge, and rectangles for a bed and chair." role="img">
+              <svg class="coverage-plan" viewBox="0 0 640 300" width="640" height="300" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Top-down plan of a room showing camera coverage: a room outline with the camera at the top corner, a dashed field-of-view wedge, and rectangles for a bed and chair." role="img">
                 <rect x="80" y="20" width="480" height="240" />
                 <!-- camera at corner -->
                 <rect x="80" y="20" width="20" height="20" />
@@ -148,7 +216,7 @@
           <section class="paper-section" id="patent" aria-labelledby="patent-title">
             <h2 id="patent-title"><span class="section-number">3</span> Patent</h2>
             <p>Work on the system began in 2022. A patent application covering the on-device fall-detection approach was filed and is <strong>pending</strong>; I’m not claiming it as granted. If you have the filing number or date handy, it goes here.</p>
-            <p class="implementation-note">This is a reconstruction note, not a lab report: the original device photos, code, and measurements lived in a personal archive I couldn’t locate. Figures 1–3 are illustrative drawings of the 2022 build, and the method above is reconstructed from what I remember of it. The system was a home project, not a medical device, and was never clinically validated.</p>
+            <p class="implementation-note">This is a reconstruction note, not a lab report: the original device photos, code, and measurements lived in a personal archive I couldn’t locate. Figure 1 contains AI-generated prototype reconstructions; Figures 2–3 are explanatory diagrams. The method above is reconstructed from what I remember of it. The system was a home project, not a medical device, and was never clinically validated.</p>
           </section>
         </div>
       </article>
